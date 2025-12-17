@@ -29,6 +29,7 @@ Unified email API for sending transactional emails across 10+ providers. You can
 | Sendgrid   | ✅     |
 | Mailjet    | ✅     |
 | Postmark   | ✅     |
+| UseSend    | ✅     |
 | Listmonk   |        |
 | Sendinblue |        |
 
