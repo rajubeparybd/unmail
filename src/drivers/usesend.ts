@@ -33,7 +33,7 @@ export default defineUnmailDriver<UseSendDriverOptions>((driverOptions) => {
   const sendMail = async (options: SendMailOptions) => {
     // Check attachment limit (usesend allows max 10 attachments)
     if (options.attachments && options.attachments.length > 10) {
-      throw composeProcessingError('usesend allows maximum 10 attachments per email');
+      throw composeProcessingError("usesend doesn't allow more than 10 attachments per email");
     }
 
     const from = mailStringFromIdentity(options.from);
@@ -64,22 +64,6 @@ export default defineUnmailDriver<UseSendDriverOptions>((driverOptions) => {
       payload.html = options.html;
     } else if (options.text) {
       payload.text = options.text;
-    }
-
-    // Handle template and variables
-    if (options.templateId) {
-      payload.templateId = options.templateId;
-      
-      // Map templateData to variables for usesend
-      if (options.templateData && options.templateData.length > 0) {
-        // Convert templateData to variables object format
-        payload.variables = {};
-        for (const templateItem of options.templateData) {
-          // Merge all data into a single variables object
-          // UseSend API appears to expect a single variables object
-          Object.assign(payload.variables, templateItem.data);
-        }
-      }
     }
 
     if (options.headers) {

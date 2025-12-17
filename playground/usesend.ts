@@ -43,17 +43,4 @@ const r2 = mailer.sendMail({
   html: '<b>This is test email from UseSend</b>',
 });
 
-const r3 = mailer.sendMail({
-  from: { email: `test-unmail@${DOMAIN}` },
-  subject: 'This is template test email from UseSend',
-  to: [{ email: TEST_TARGET_EMAIL }],
-  templateId: 'your-template-id-here',
-  templateData: [
-    {
-      email: TEST_TARGET_EMAIL,
-      data: { name: 'John Doe', account_name: "John's Account" },
-    },
-  ],
-});
-
-console.log(await Promise.all([r1, r2, r3]));
+console.log(await Promise.all([r1, r2]));
